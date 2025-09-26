@@ -88,6 +88,9 @@ export function BmiCalculator() {
 
       try {
         const res = await getHealthRecommendationsAction({ bmiCategory: category });
+        if (res.error) {
+            throw new Error(res.error);
+        }
         if (res.recommendations) {
           setRecommendations(res.recommendations);
         } else {

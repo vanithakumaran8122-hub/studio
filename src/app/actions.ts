@@ -4,12 +4,12 @@ import { generateHealthRecommendations, HealthRecommendationsInput, HealthRecomm
 
 export async function getHealthRecommendationsAction(
   input: HealthRecommendationsInput
-): Promise<HealthRecommendationsOutput> {
+): Promise<HealthRecommendationsOutput & { error?: string }> {
   try {
     const output = await generateHealthRecommendations(input);
     return output;
   } catch (error) {
     console.error("Error generating health recommendations:", error);
-    throw new Error("Failed to generate health recommendations.");
+    return { recommendations: "", error: "Failed to generate health recommendations." };
   }
 }
